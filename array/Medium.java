@@ -14,43 +14,43 @@ public class Medium {
     }
 
 
-        public static  List<Integer> spiralOrder(int[][] matrix) {
-            List<Integer> list = new ArrayList<>();
-            int rStart = 0;
-            int rEnd = matrix.length - 1;
+    public static  List<Integer> spiralOrder(int[][] matrix) {
+        List<Integer> list = new ArrayList<>();
+        int rStart = 0;
+        int rEnd = matrix.length - 1;
 
-            int cStart = 0;
-            int cEnd = matrix[0].length -1;
+        int cStart = 0;
+        int cEnd = matrix[0].length -1;
 
-            while (rEnd>=rStart && cEnd>=cStart) {
+        while (rEnd>=rStart && cEnd>=cStart) {
 
-                // top Row
-                for (int i = cStart; i <= cEnd; i++)
-                    list.add(matrix[rStart][i]);
-                rStart++;
+            // top Row
+            for (int i = cStart; i <= cEnd; i++)
+                list.add(matrix[rStart][i]);
+            rStart++;
 
-                // Right Col
-                for (int i = rStart; i <= rEnd; i++)
-                    list.add(matrix[i][cEnd]);
-                cEnd--;
+            // Right Col
+            for (int i = rStart; i <= rEnd; i++)
+                list.add(matrix[i][cEnd]);
+            cEnd--;
 
-                // Bottom Row
+            // Bottom Row
 
-                if (rStart<=rEnd) {
-                    for (int i = cEnd; i >=cStart; i--)
-                        list.add(matrix[rEnd][i]);
-                    rEnd--;  
-                }
-
-                // Left Col
-                if (cStart<=cEnd) {
-                    for (int i = rEnd; i >=rStart; i--)
-                        list.add(matrix[i][cStart]);
-                    cStart++;
-                }  
+            if (rStart<=rEnd) {
+                for (int i = cEnd; i >=cStart; i--)
+                    list.add(matrix[rEnd][i]);
+                rEnd--;  
             }
 
-            return list; 
+            // Left Col
+            if (cStart<=cEnd) {
+                for (int i = rEnd; i >=rStart; i--)
+                    list.add(matrix[i][cStart]);
+                cStart++;
+            }  
+        }
+
+        return list; 
     }
 
     public static  int[][] generateMatrix(int n) {
