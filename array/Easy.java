@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 // Assignments
+// Easy
 // 1. https://leetcode.com/problems/build-array-from-permutation/submissions/2221725083/
 
 // 2. https://leetcode.com/problems/concatenation-of-array/submissions/2221732811/
@@ -26,11 +27,7 @@ import java.util.List;
 // 27. https://leetcode.com/problems/remove-duplicates-from-sorted-array/submissions/2222077919/
 // 28. https://leetcode.com/problems/minimum-cost-to-move-chips-to-the-same-position/submissions/2222091413/
 
-// Medium
-// 1. https://leetcode.com/problems/spiral-matrix/submissions/2222136583/
-// 2. https://leetcode.com/problems/spiral-matrix-ii/submissions/2222326368/
-
-public class Array {
+public class Easy {
 
     public static void main(String[] args) {
         int[] arr = { 1, 2, 3, 4, 5, 6 };
@@ -55,10 +52,8 @@ public class Array {
         // maxSubArray(nums);
         // 
         // int[][] matrix = new int[][]{{1, 2, 3}, {4, 5, 6}, {7,8,9}, {10, 11, 12}};
-        // spiralOrder(matrix);
-        generateMatrix(5);
+        // spiralOrder(matrix);    }
     }
-
     private static int[] reverseArray(int[] arr) {
         int[] reverse = new int[arr.length];
         for (int i = 0; i < reverse.length; i++) {
@@ -303,7 +298,7 @@ public class Array {
 
     }
 
-        public static  int[][] matrixReshape(int[][] mat, int r, int c) {
+    public static  int[][] matrixReshape(int[][] mat, int r, int c) {
             int row = mat.length;
             int col = mat[0].length;
 
@@ -341,7 +336,7 @@ public class Array {
     }
 
     // int[] nums = new int[]{0, 0, 1, 1, 1, 2, 2, 3, 3, 4};
-        public static  int removeDuplicates(int[] nums) {
+    public static  int removeDuplicates(int[] nums) {
             int lastInserted = nums[0];
             int distinct = 1;
             for (int i = 1; i < nums.length; i++) {
@@ -355,7 +350,7 @@ public class Array {
         
     }
 
-        public static  int minCostToMoveChips(int[] position) {
+    public static  int minCostToMoveChips(int[] position) {
             int countEven = 0;
             int countOdd = 0;
 
@@ -371,89 +366,5 @@ public class Array {
             return Math.min(countEven, countOdd);
         
     }
-
-        public static  List<Integer> spiralOrder(int[][] matrix) {
-            List<Integer> list = new ArrayList<>();
-            int rStart = 0;
-            int rEnd = matrix.length - 1;
-
-            int cStart = 0;
-            int cEnd = matrix[0].length -1;
-
-            while (rEnd>=rStart && cEnd>=cStart) {
-
-                // top Row
-                for (int i = cStart; i <= cEnd; i++)
-                    list.add(matrix[rStart][i]);
-                rStart++;
-
-                // Right Col
-                for (int i = rStart; i <= rEnd; i++)
-                    list.add(matrix[i][cEnd]);
-                cEnd--;
-
-                // Bottom Row
-
-                if (rStart<=rEnd) {
-                    for (int i = cEnd; i >=cStart; i--)
-                        list.add(matrix[rEnd][i]);
-                    rEnd--;  
-                }
-
-                // Left Col
-                if (cStart<=cEnd) {
-                    for (int i = rEnd; i >=rStart; i--)
-                        list.add(matrix[i][cStart]);
-                    cStart++;
-                }  
-            }
-
-            return list; 
-    }
-
-    public static  int[][] generateMatrix(int n) {
-            int rStart = 0;
-            int rEnd = n - 1;
-
-            int cStart = 0;
-            int cEnd = n - 1;
-            int value = 1;
-
-            int [][] matrix = new int[n][n];
-
-
-            while (rEnd>=rStart && cEnd>=cStart) {
-
-                // top Row
-                for (int i = cStart; i <= cEnd; i++)
-                    matrix[rStart][i] = value++;
-                rStart++;
-
-                // Right Col
-                for (int i = rStart; i <= rEnd; i++)
-                    matrix[i][cEnd] = value++;
-                cEnd--;
-
-                // Bottom Row
-
-                if (rStart<=rEnd) {
-                    for (int i = cEnd; i >=cStart; i--)
-                        matrix[rEnd][i]=value++;
-                    rEnd--;  
-                }
-
-                // Left Col
-                if (cStart<=cEnd) {
-                    for (int i = rEnd; i >=rStart; i--)
-                        matrix[i][cStart]=value++;
-                    cStart++;
-                }  
-            }
-
-            // return list; 
-
-        return matrix;
-        
-    }
-
 }
+
