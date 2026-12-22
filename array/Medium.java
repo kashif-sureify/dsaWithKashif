@@ -54,45 +54,45 @@ public class Medium {
     }
 
     public static  int[][] generateMatrix(int n) {
-            int rStart = 0;
-            int rEnd = n - 1;
+        int rStart = 0;
+        int rEnd = n - 1;
 
-            int cStart = 0;
-            int cEnd = n - 1;
-            int value = 1;
+        int cStart = 0;
+        int cEnd = n - 1;
+        int value = 1;
 
-            int [][] matrix = new int[n][n];
+        int [][] matrix = new int[n][n];
 
 
-            while (rEnd>=rStart && cEnd>=cStart) {
+        while (rEnd>=rStart && cEnd>=cStart) {
 
-                // top Row
-                for (int i = cStart; i <= cEnd; i++)
-                    matrix[rStart][i] = value++;
-                rStart++;
+            // top Row
+            for (int i = cStart; i <= cEnd; i++)
+                matrix[rStart][i] = value++;
+            rStart++;
 
-                // Right Col
-                for (int i = rStart; i <= rEnd; i++)
-                    matrix[i][cEnd] = value++;
-                cEnd--;
+            // Right Col
+            for (int i = rStart; i <= rEnd; i++)
+                matrix[i][cEnd] = value++;
+            cEnd--;
 
-                // Bottom Row
+            // Bottom Row
 
-                if (rStart<=rEnd) {
-                    for (int i = cEnd; i >=cStart; i--)
-                        matrix[rEnd][i]=value++;
-                    rEnd--;  
-                }
-
-                // Left Col
-                if (cStart<=cEnd) {
-                    for (int i = rEnd; i >=rStart; i--)
-                        matrix[i][cStart]=value++;
-                    cStart++;
-                }  
+            if (rStart<=rEnd) {
+                for (int i = cEnd; i >=cStart; i--)
+                    matrix[rEnd][i]=value++;
+                rEnd--;  
             }
 
-            // return list; 
+            // Left Col
+            if (cStart<=cEnd) {
+                for (int i = rEnd; i >=rStart; i--)
+                    matrix[i][cStart]=value++;
+                cStart++;
+            }  
+        }
+
+        // return list; 
 
         return matrix;
         
