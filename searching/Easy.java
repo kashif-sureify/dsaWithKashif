@@ -1,6 +1,8 @@
 package searching;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 
@@ -17,6 +19,8 @@ import java.util.List;
 // 11. https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix/submissions/2225116108/
 // 11_1. https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix/submissions/2225127756/
 // 12. https://leetcode.com/problems/intersection-of-two-arrays/submissions/2225173963/
+// 13. https://leetcode.com/problems/intersection-of-two-arrays-ii/submissions/2225243047/
+// 14. https://leetcode.com/problems/fair-candy-swap/submissions/2225391581/
 
 public class Easy {
     public static void main(String[] args) {
@@ -29,9 +33,15 @@ public class Easy {
 
         // System.out.println(arrangeCoins(5));
 
-        int[][] grid = new int[][] { { 4, 3, 2, -1 }, { 3, 2, 1, -1 }, { 1, 1, -1, -2 }, { -1, -1, -2, -3 } };
+        // int[][] grid = new int[][] { { 4, 3, 2, -1 }, { 3, 2, 1, -1 }, { 1, 1, -1, -2
+        // }, { -1, -1, -2, -3 } };
 
-        System.out.println(countNegatives2(grid));
+        // System.out.println(countNegatives2(grid));
+        int[] aliceSizes = new int[] { 1, 2,5 };
+        int[] bobSizes = new int[] { 2, 4 };
+
+        int result[] = fairCandySwap(aliceSizes, bobSizes);
+        System.out.println(Arrays.toString(result));
     }
 
     public static int mySqrt(int x) {
@@ -322,7 +332,6 @@ public class Easy {
         }
         Arrays.sort(nums1);
 
-
         HashSet<Integer> hs = new HashSet<>();
 
         for (int i = 0; i < n2; i++) {
@@ -364,6 +373,78 @@ public class Easy {
         }
 
         return result;
+    }
+
+    public static int[] intersect(int[] nums1, int[] nums2) {
+
+        int n1 = nums1.length;
+        int n2 = nums2.length;
+
+        if (n1 < n2) {
+            return intersect(nums2, nums1);
+        }
+        Arrays.sort(nums1);
+
+        HashMap<Integer, Integer> map = new HashMap<>();
+        ArrayList<Integer> result = new ArrayList<>();
+
+        for (int num : nums1) {
+            map.put(num, map.getOrDefault(num, 0) + 1);
+
+        }
+
+        for (int i : nums2) {
+            int index = binarySearch(nums1, i);
+
+            if (index != -1) {
+                int value = map.get(i);
+                map.put(i, map.get(i) - 1);
+                if (value > 0) {
+                    result.add(i);
+                }
+
+            }
+
+        }
+
+        System.out.println(result);
+
+        int[] arr = new int[result.size()];
+        for (int i = 0; i < result.size(); i++) {
+            arr[i] = result.get(i);
+        }
+        return arr;
+    }
+
+    public static int[] fairCandySwap(int[] aliceSizes, int[] bobSizes) {
+        int[] result = { -1, -1 };
+
+        int sumA = 0;
+        int sumB = 0;
+
+        for (int a : aliceSizes) {
+            sumA += a;
+
+        }
+
+        for (int b : bobSizes) {
+            sumB += b;
+        }
+
+        Arrays.sort(bobSizes);
+
+        for (int a : aliceSizes) {
+            int target = a + (sumB - sumA) / 2;
+            int index = binarySearch(bobSizes, target);
+
+            if (index != -1) {
+                return new int[] { a, target };
+            }
+
+        }
+
+        return result;
+
     }
 
 }
